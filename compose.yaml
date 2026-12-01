@@ -1,0 +1,25 @@
+services:
+  pivotai:
+    build: .
+    ports:
+      - "127.0.0.1:8000:8000"
+    environment:
+      PIVOT_ENV: production
+      PIVOT_DATA_DIR: /app/data
+      PIVOT_API_KEY: ${PIVOT_API_KEY:?Set a reviewer key of at least 32 characters in .env}
+      PIVOT_MANAGER_KEY: ${PIVOT_MANAGER_KEY:?Set a different manager key of at least 32 characters in .env}
+      AI_API_KEY: ${AI_API_KEY:-}
+      AI_BASE_URL: ${AI_BASE_URL:-https://api.openai.com/v1}
+      AI_MODEL: ${AI_MODEL:-gpt-4o-mini}
+    volumes:
+      - pivot-data:/app/data
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=64m
+volumes:
+  pivot-data:

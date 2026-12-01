@@ -1,0 +1,8 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    { "label": "PIvotAI: Start development", "type": "npm", "script": "dev", "isBackground": true, "problemMatcher": [], "presentation": { "reveal": "always", "panel": "dedicated" } },
+    { "label": "PIvotAI: Build", "type": "npm", "script": "build", "group": "build", "problemMatcher": [] },
+    { "label": "PIvotAI: Backend tests", "type": "npm", "script": "test", "group": "test", "problemMatcher": [] }
+  ]
+}

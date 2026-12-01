@@ -1,0 +1,14 @@
+fastapi==0.162.0
+starlette==1.10.0
+uvicorn==0.54.0
+pydantic==2.14.1
+python-multipart==0.0.32
+python-dotenv==1.2.2
+httpx==0.28.1
+pypdf==6.21.3
+python-docx==1.2.0
+python-pptx==1.0.2
+openpyxl==3.1.5
+beautifulsoup4==4.13.4
+regex==2024.11.6
+pytest==9.0.3
